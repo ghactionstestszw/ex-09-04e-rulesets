@@ -1,0 +1,19 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fail if README is marked broken
+        run: |
+          if grep -q "BROKEN" README.md; then
+            echo "::error file=README.md::README contains BROKEN"
+            exit 1
+          fi
+          echo "README ok"
